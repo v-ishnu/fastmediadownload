@@ -1,0 +1,49 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets (keep *.example templates tracked)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Runtime temp files & logs
+temp/*
+!temp/.gitkeep
+*.log
+
+# Databases, backups & archives (never commit DB state or encrypted dumps)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+backups/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sql.gz
+*.sql.gz.enc
+*.zip
+*.tar.gz
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+scripts/*

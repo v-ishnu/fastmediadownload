@@ -1,0 +1,14 @@
+# Core dependencies for the unified multi-platform media downloader backend
+# Requires Python 3.12+
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.30.0,<1.0.0
+pydantic>=2.7.0,<3.0.0
+pydantic-settings>=2.3.0,<3.0.0
+httpx>=0.27.0,<1.0.0
+yt-dlp[default,curl-cffi]>=2025.11.12
+python-dotenv>=1.0.0,<2.0.0
+
+# MariaDB / SQLAlchemy 2.x + Alembic (Stage 2 preparation)
+sqlalchemy>=2.0.30,<3.0.0
+pymysql>=1.1.1,<2.0.0
+alembic>=1.13.0,<2.0.0
