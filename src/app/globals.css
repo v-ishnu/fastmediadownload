@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Violet / purple brand palette (primary: #6D28D9) — existing variable names preserved */
+:root {
+  --bg: #faf8ff;
+  --bg-alt: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f3e8ff;
+  --surface-muted: #f4f1fa;
+  --fg: #1e1038;
+  --fg-secondary: #7c3aed;
+  --fg-muted: #5b5370;
+  --border: #e5dff0;
+  --border-strong: #cfc4e6;
+  --accent: #6d28d9;
+  --accent-hover: #5b21b6;
+  --accent-fg: #ffffff;
+  --accent-soft: #f3e8ff;
+  --lime: #c4b5fd;
+  --lime-ink: #6d28d9;
+  --forest: #2e1065;
+  --forest-deep: #1e0a42;
+  --hero-glow: rgba(196, 181, 253, 0.55);
+  --success: #6d28d9;
+  --success-bg: #f5f3ff;
+  --success-border: #ddd6fe;
+  --success-fg: #5b21b6;
+  --warning-bg: #fefce8;
+  --warning-border: #fde68a;
+  --warning-fg: #854d0e;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-fg: #b91c1c;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0f0a1a;
+  --bg-alt: #140e24;
+  --surface: #1a1230;
+  --surface-2: #261945;
+  --surface-muted: #1e1438;
+  --fg: #f3effa;
+  --fg-secondary: #c4b5fd;
+  --fg-muted: #a79bc2;
+  --border: #2e224d;
+  --border-strong: #403069;
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-fg: #140e24;
+  --accent-soft: rgba(167, 139, 250, 0.16);
+  --lime: #c4b5fd;
+  --lime-ink: #c4b5fd;
+  --forest: #1e1038;
+  --forest-deep: #120924;
+  --hero-glow: rgba(124, 58, 237, 0.22);
+  --success: #a78bfa;
+  --success-bg: rgba(167, 139, 250, 0.14);
+  --success-border: rgba(167, 139, 250, 0.34);
+  --success-fg: #ddd6fe;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.32);
+  --warning-fg: #fcd34d;
+  --danger-bg: rgba(235, 70, 60, 0.14);
+  --danger-border: rgba(235, 70, 60, 0.35);
+  --danger-fg: #fca5a5;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-outfit), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fg-secondary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
