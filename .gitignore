@@ -26,7 +26,6 @@ temp/*
 *.log
 
 # Databases, backups & archives (never commit DB state or encrypted dumps)
-data/*.db
 data/*.db-shm
 data/*.db-wal
 backups/
