@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ChevronRight } from "@/components/icons/VuesaxIcon";
 
+import { JsonLd } from "./seo/JsonLd";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { SITE_URL } from "@/lib/seo";
 
 interface PolicyLayoutProps {
   title: string;
@@ -12,8 +14,27 @@ interface PolicyLayoutProps {
 }
 
 export function PolicyLayout({ title, breadcrumb, description, children }: PolicyLayoutProps) {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${SITE_URL}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: breadcrumb,
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--fg)]">
+      <JsonLd data={breadcrumbJsonLd} />
       <Header />
       <main className="flex-1 bg-[var(--bg)] pb-16">
         <div className="mx-auto max-w-3xl px-4 pt-8 sm:px-6 sm:pt-12">

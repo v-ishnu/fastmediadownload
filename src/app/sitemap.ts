@@ -1,9 +1,23 @@
 import type { MetadataRoute } from "next";
 
 import { fetchPublicPagesServer } from "@/lib/pages";
+import { SITE_URL } from "@/lib/seo";
 import { TOOL_PAGES } from "@/lib/tool-pages";
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://fastmediadownload.local").replace(/\/$/, "");
+const PRIMARY_TOOL_SLUGS = new Set([
+  "youtube-video-downloader",
+  "youtube-shorts-downloader",
+  "youtube-to-mp3",
+  "youtube-to-mp4",
+  "instagram-video-downloader",
+  "instagram-reels-downloader",
+  "facebook-video-downloader",
+  "facebook-reels-downloader",
+  "tiktok-video-downloader",
+  "twitter-video-downloader",
+  "reddit-video-downloader",
+  "pinterest-video-downloader",
+]);
 
 const DEFAULT_POLICY_ROUTES = [
   "/about",
@@ -32,7 +46,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: 0.4,
         }));
 
-  return [
+  const seen = new Set<string>();
+  const entries: MetadataRoute.Sitemap = [
     {
       url: `${SITE_URL}/`,
       lastModified: now,
@@ -43,8 +58,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/${tool.slug}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
-      priority: 0.8,
+      priority: PRIMARY_TOOL_SLUGS.has(tool.slug) ? 0.9 : 0.8,
     })),
     ...policyEntries,
   ];
+
+  return entries.filter((entry) => {
+    if (seen.has(entry.url)) return false;
+    seen.add(entry.url);
+    return true;
+  });
 }

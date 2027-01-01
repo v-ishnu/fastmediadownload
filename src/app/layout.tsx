@@ -1,7 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { GoogleAdSenseScript } from "@/components/ads/GoogleAdSense";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -18,27 +25,79 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://fastmediadownload.local").replace(/\/$/, "");
-
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('fastmediadownload-theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`;
+
+const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#140e24" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "fastmediadownload — Online Video Downloader & Media Utility",
-  description:
-    "Online video downloader for publicly accessible YouTube, Facebook, Instagram, and TikTok videos, Reels, Shorts, photos, thumbnails, and MP3 audio. No account required.",
+  applicationName: SITE_NAME,
+  title: {
+    default: DEFAULT_TITLE,
+    template: "%s",
+  },
+  description: DEFAULT_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  authors: [{ name: SITE_NAME, url: `${SITE_URL}/` }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "multimedia",
+  icons: {
+    icon: [
+      { url: "/fastmedia-icon.svg", type: "image/svg+xml" },
+      { url: "/icon", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/fastmedia-icon.svg"],
+  },
+  alternates: {
+    canonical: "/",
+  },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
-    title: "fastmediadownload — Online Video Downloader & Media Utility",
-    description:
-      "Inspect and download publicly accessible YouTube, Facebook, Instagram, and TikTok videos, Reels, Shorts, thumbnails, photos, and MP3 audio.",
+    locale: "en_US",
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "fastmediadownload — Online Video Downloader & Media Utility",
-    description:
-      "Inspect and download publicly accessible YouTube, Facebook, Instagram, and TikTok media.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
   },
+  ...(GOOGLE_VERIFICATION
+    ? {
+        verification: {
+          google: GOOGLE_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({

@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowDownToLine, ChevronDown, Menu, X } from "@/components/icons/VuesaxIcon";
+import { ChevronDown, Menu, X } from "@/components/icons/VuesaxIcon";
+import Image from "next/image";
 
 import { TOOL_GROUPS } from "@/lib/tool-pages";
 import { ThemeToggle } from "./ThemeToggle";
@@ -40,9 +41,7 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-[var(--border)]/80 bg-[var(--bg)]/88 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-[var(--fg)] transition-opacity hover:opacity-85">
-          <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#6d28d9] text-[#f3e8ff] shadow-xs dark:bg-[#a78bfa] dark:text-[#140e24]">
-            <ArrowDownToLine className="h-4 w-4" strokeWidth={1.8} />
-          </span>
+          <Image src="/fastmedia-icon.svg" alt="" width={32} height={32} className="h-8 w-8 shrink-0" priority />
           <span className="text-[15px] font-bold tracking-tight">fastmediadownload</span>
         </Link>
 
@@ -93,84 +92,82 @@ export function Header() {
       {/* Mobile full-screen navigation overlay rendered via portal to escape backdrop-blur stacking context */}
       {mounted && mobileOpen
         ? createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className="fixed inset-0 z-50 h-[100dvh] w-full bg-black/45 backdrop-blur-xs md:hidden"
+            onClick={() => setMobileOpen(false)}
+          >
             <div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Mobile navigation"
-              className="fixed inset-0 z-50 h-[100dvh] w-full bg-black/45 backdrop-blur-xs md:hidden"
-              onClick={() => setMobileOpen(false)}
+              className="flex h-full w-full flex-col bg-[var(--surface)] text-[var(--fg)]"
+              onClick={(e) => e.stopPropagation()}
             >
+              {/* Sticky overlay header with brand + close button */}
               <div
-                className="flex h-full w-full flex-col bg-[var(--surface)] text-[var(--fg)]"
-                onClick={(e) => e.stopPropagation()}
+                className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--border)] px-4 sm:px-6"
+                style={{
+                  paddingTop: "env(safe-area-inset-top, 0px)",
+                  minHeight: "calc(4rem + env(safe-area-inset-top, 0px))",
+                }}
               >
-                {/* Sticky overlay header with brand + close button */}
-                <div
-                  className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--border)] px-4 sm:px-6"
-                  style={{
-                    paddingTop: "env(safe-area-inset-top, 0px)",
-                    minHeight: "calc(4rem + env(safe-area-inset-top, 0px))",
-                  }}
+                <Link
+                  href="/"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex shrink-0 items-center gap-2.5 text-[var(--fg)] transition-opacity hover:opacity-85"
                 >
-                  <Link
-                    href="/"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex shrink-0 items-center gap-2.5 text-[var(--fg)] transition-opacity hover:opacity-85"
-                  >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#6d28d9] text-[#f3e8ff] shadow-xs dark:bg-[#a78bfa] dark:text-[#140e24]">
-                      <ArrowDownToLine className="h-4 w-4" strokeWidth={1.8} />
-                    </span>
-                    <span className="text-[15px] font-bold tracking-tight">fastmediadownload</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => setMobileOpen(false)}
-                    aria-label="Close menu"
-                    className="inline-flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2 text-[var(--fg)] transition-colors hover:bg-[var(--surface-2)]"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
+                  <Image src="/fastmedia-icon.svg" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
+                  <span className="text-[15px] font-bold tracking-tight">fastmediadownload</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close menu"
+                  className="inline-flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] p-2 text-[var(--fg)] transition-colors hover:bg-[var(--surface-2)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
 
-                {/* Independently scrollable navigation content */}
-                <div
-                  className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6"
-                  style={{
-                    paddingBottom: "max(1.5rem, env(safe-area-inset-bottom, 0px))",
-                    paddingLeft: "max(1rem, env(safe-area-inset-left, 0px))",
-                    paddingRight: "max(1rem, env(safe-area-inset-right, 0px))",
-                  }}
-                >
-                  <div className="mb-5 flex items-center justify-between border-b border-[var(--border)] pb-4">
-                    <span className="text-xs font-medium text-[var(--fg-muted)]">Appearance</span>
-                    <ThemeToggle />
-                  </div>
-                  <div className="grid gap-6 sm:grid-cols-2">
-                    {TOOL_GROUPS.map((group) => (
-                      <div key={group.platform}>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
-                          {group.label}
-                        </p>
-                        <div className="mt-2 flex flex-col gap-1">
-                          {group.tools.map((tool) => (
-                            <Link
-                              key={tool.slug}
-                              href={`/${tool.slug}`}
-                              onClick={() => setMobileOpen(false)}
-                              className="rounded-lg px-2 py-2 text-sm text-[var(--fg)] hover:bg-[var(--surface-2)]"
-                            >
-                              {tool.navLabel}
-                            </Link>
-                          ))}
-                        </div>
+              {/* Independently scrollable navigation content */}
+              <div
+                className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6"
+                style={{
+                  paddingBottom: "max(1.5rem, env(safe-area-inset-bottom, 0px))",
+                  paddingLeft: "max(1rem, env(safe-area-inset-left, 0px))",
+                  paddingRight: "max(1rem, env(safe-area-inset-right, 0px))",
+                }}
+              >
+                <div className="mb-5 flex items-center justify-between border-b border-[var(--border)] pb-4">
+                  <span className="text-xs font-medium text-[var(--fg-muted)]">Appearance</span>
+                  <ThemeToggle />
+                </div>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  {TOOL_GROUPS.map((group) => (
+                    <div key={group.platform}>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
+                        {group.label}
+                      </p>
+                      <div className="mt-2 flex flex-col gap-1">
+                        {group.tools.map((tool) => (
+                          <Link
+                            key={tool.slug}
+                            href={`/${tool.slug}`}
+                            onClick={() => setMobileOpen(false)}
+                            className="rounded-lg px-2 py-2 text-sm text-[var(--fg)] hover:bg-[var(--surface-2)]"
+                          >
+                            {tool.navLabel}
+                          </Link>
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>,
-            document.body
-          )
+            </div>
+          </div>,
+          document.body
+        )
         : null}
     </header>
   );

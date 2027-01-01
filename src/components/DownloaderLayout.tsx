@@ -4,19 +4,21 @@ import { ChevronRight } from "@/components/icons/VuesaxIcon";
 import { AdSlot } from "@/components/ads/GoogleAdSense";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AD_SLOTS } from "@/config/ads";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { PLATFORM_DISPLAY_NAMES, type ToolPageConfig } from "@/lib/tool-pages";
 import { FeatureDownloader } from "./FeatureDownloader";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { RelatedTools } from "./RelatedTools";
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://fastmediadownload.com").replace(/\/$/, "");
-
 interface DownloaderLayoutProps {
   config: ToolPageConfig;
 }
 
 export function DownloaderLayout({ config }: DownloaderLayoutProps) {
+  const platformName = PLATFORM_DISPLAY_NAMES[config.platform];
+  const pageUrl = `${SITE_URL}/${config.slug}`;
+
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -30,10 +32,31 @@ export function DownloaderLayout({ config }: DownloaderLayoutProps) {
       {
         "@type": "ListItem",
         position: 2,
-        name: `${PLATFORM_DISPLAY_NAMES[config.platform]} — ${config.navLabel}`,
-        item: `${SITE_URL}/${config.slug}`,
+        name: platformName,
+        item: `${SITE_URL}/#${config.platform}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: config.navLabel,
+        item: pageUrl,
       },
     ],
+  };
+
+  const appJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: `${config.title} — ${SITE_NAME}`,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Any",
+    url: pageUrl,
+    description: config.metaDescription,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
   };
 
   const faqJsonLd =
@@ -55,6 +78,7 @@ export function DownloaderLayout({ config }: DownloaderLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--fg)]">
       <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={appJsonLd} />
       {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
       <Header />
       <main className="flex-1 bg-[var(--bg)] pb-12">
