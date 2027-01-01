@@ -29,7 +29,6 @@ temp/*
 data/*.db-shm
 data/*.db-wal
 backups/
-*.db
 *.db-shm
 *.db-wal
 *.sqlite
