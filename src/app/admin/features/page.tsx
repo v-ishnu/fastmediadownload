@@ -166,6 +166,13 @@ export default function AdminFeaturesPage() {
 
           <div className="flex items-center gap-2">
             <Link
+              href="/admin/settings/youtube-cookies"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--fg)] hover:bg-[var(--surface-2)]"
+            >
+              <Shield className="h-3.5 w-3.5" />
+              YouTube Cookies
+            </Link>
+            <Link
               href="/admin/pages"
               className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-medium text-[var(--fg)] hover:bg-[var(--surface-2)]"
             >
