@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "@/components/icons/VuesaxIcon";
+import { PlatformIcon } from "@/components/icons/PlatformIcon";
 import Image from "next/image";
 
 import { TOOL_GROUPS } from "@/lib/tool-pages";
@@ -145,8 +146,9 @@ export function Header() {
                 <div className="grid gap-6 sm:grid-cols-2">
                   {TOOL_GROUPS.map((group) => (
                     <div key={group.platform}>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
-                        {group.label}
+                      <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wide text-[var(--fg-muted)]">
+                        <PlatformIcon platform={group.platform} className="h-5 w-5 shrink-0" />
+                        <span>{group.label}</span>
                       </p>
                       <div className="mt-2 flex flex-col gap-1">
                         {group.tools.map((tool) => (
@@ -154,7 +156,7 @@ export function Header() {
                             key={tool.slug}
                             href={`/${tool.slug}`}
                             onClick={() => setMobileOpen(false)}
-                            className="rounded-lg px-2 py-2 text-sm text-[var(--fg)] hover:bg-[var(--surface-2)]"
+                            className="rounded-lg px-2 py-2 text-sm text-[var(--fg)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                           >
                             {tool.navLabel}
                           </Link>
