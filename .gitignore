@@ -12,6 +12,14 @@ __pycache__/
 htmlcov/
 
 
+data/secrets/
+youtube_cookies.txt
+youtube_cookies_meta.json
+cookies.txt
+*.cookies.txt
+.yt_cookie_*
+.yt_meta_*
+
 tests/*
 
 # Environment & secrets (keep *.example templates tracked)

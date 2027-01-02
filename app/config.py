@@ -53,6 +53,8 @@ class Settings(BaseSettings):
     # Temporary storage & TTL cleanup (explicitly anchored to BACKEND_DIR to prevent CWD drift)
     temp_dir: Path = BACKEND_DIR / "temp"
     features_db_path: Path = BACKEND_DIR / "data" / "features.db"
+    youtube_cookies_dir: Path = BACKEND_DIR / "data" / "secrets"
+    youtube_cookies_max_bytes: int = Field(default=5242880, ge=1024, le=10485760)
 
     # Database backend selector ('sqlite' for rollback/unit tests, 'mariadb' for Stage 6 cutover)
     db_backend: str = Field(default="sqlite", pattern="^(sqlite|mariadb)$")
@@ -83,7 +85,7 @@ class Settings(BaseSettings):
     ffprobe_bin: str = ""
     deno_bin: str = ""
 
-    @field_validator("temp_dir", "features_db_path", mode="before")
+    @field_validator("temp_dir", "features_db_path", "youtube_cookies_dir", mode="before")
     @classmethod
     def resolve_temp_dir(cls, value: str | Path) -> Path:
         path = Path(value).expanduser()

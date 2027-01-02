@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from app.api.routes import download, features, health, inspect, pages, thumbnail
+from app.api.routes import download, features, health, inspect, pages, thumbnail, youtube_cookies
 from app.config import Settings, get_settings
 from app.db import create_mariadb_engine, create_session_factory
 from app.core.errors import AppError, RateLimitExceededError
@@ -24,6 +24,7 @@ from app.services.cleanup_service import CleanupService
 from app.services.download_service import DownloadService
 from app.services.feature_service import FeatureService, FeatureUnavailableError
 from app.services.page_service import PageService
+from app.services.youtube_cookies import YouTubeCookieManager
 
 
 def _configure_logging(level: str) -> None:
@@ -80,7 +81,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         cfg.resolved_ffprobe,
         timeout_seconds=cfg.ffmpeg_timeout_seconds,
     )
-    extractor_engine = UnifiedExtractorEngine(cfg, storage)
+    youtube_cookie_manager = YouTubeCookieManager(
+        cfg.youtube_cookies_dir,
+        max_bytes=cfg.youtube_cookies_max_bytes,
+    )
+    extractor_engine = UnifiedExtractorEngine(
+        cfg,
+        storage,
+        youtube_cookie_manager=youtube_cookie_manager,
+    )
     media_processor = MediaProcessor(ffmpeg)
     download_service = DownloadService(cfg, storage, extractor_engine, media_processor)
     db_engine = None
@@ -104,6 +113,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.started_at = time.monotonic()
     app.state.storage = storage
     app.state.ffmpeg = ffmpeg
+    app.state.youtube_cookie_manager = youtube_cookie_manager
     app.state.extractor_engine = extractor_engine
     app.state.media_processor = media_processor
     app.state.download_service = download_service
@@ -191,6 +201,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.include_router(health.router)
     app.include_router(features.router)
+    app.include_router(youtube_cookies.router)
     app.include_router(pages.router)
     app.include_router(inspect.router)
     app.include_router(download.router)

@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, Optional
+from typing import TYPE_CHECKING, Dict, Optional
+
+if TYPE_CHECKING:
+    from app.services.youtube_cookies import YouTubeCookieManager
 
 from app.config import Settings
 from app.core.errors import AppError, InvalidURLError, UnsupportedPlatformError
@@ -46,7 +49,13 @@ class UnifiedExtractorEngine:
     Single unified Python extraction engine managing all platform adapters.
     """
 
-    def __init__(self, settings: Settings, storage: TempStorage) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        storage: TempStorage,
+        *,
+        youtube_cookie_manager: Optional["YouTubeCookieManager"] = None,
+    ) -> None:
         self.settings = settings
         self.storage = storage
         common_kwargs = {
@@ -56,7 +65,7 @@ class UnifiedExtractorEngine:
             "deno_bin": settings.resolved_deno,
         }
         self._adapters: Dict[Platform, BasePlatformExtractor] = {
-            Platform.YOUTUBE: YouTubeExtractor(**common_kwargs),
+            Platform.YOUTUBE: YouTubeExtractor(**common_kwargs, cookie_manager=youtube_cookie_manager),
             Platform.FACEBOOK: FacebookExtractor(**common_kwargs),
             Platform.INSTAGRAM: InstagramExtractor(**common_kwargs),
             Platform.TIKTOK: TikTokExtractor(**common_kwargs),
